@@ -8,7 +8,7 @@
    install while a tab that is loading gets the manifest's copy too. Each copy
    then answers EXECUTE_TOOL, so every tool call runs twice (seen 2026-12-08 at
    commit e97088f: one file.new, two documents). The newest copy answers; older
-   ones stand down.
+   ones stand down. Reported: GoogleChromeLabs/webmcp-extension#110.
 
 2. It asks "Keep going?" after ASK_AFTER rounds of tool calls instead of 10.
    A part takes ten to twenty rounds, so the question came in the middle of

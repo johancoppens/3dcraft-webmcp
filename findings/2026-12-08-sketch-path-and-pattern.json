@@ -1,0 +1,2322 @@
+{
+ "about": "Calls a model made through 3DCraft's commands, with the full replies, for tests in 3dcraft. 3DCraft web 0.3.1 in a page, reached through the six MCP tools mirrored as WebMCP tools: command_run passes id, params and intent to engine.execute and answers {ok: true, result} or {ok: false, error}. Model: Qwen4-35B-A3B. 2026-12-08. All from the run's log unless it says replayed.",
+ "sketch_path": {
+  "task": "Two slots through a plate, 6 mm wide and 16 mm long overall with round ends, along X, centred at (45, 10) and (45, 30).",
+  "variables": [
+   {
+    "name": "baseL",
+    "expr": "60 mm"
+   },
+   {
+    "name": "baseW",
+    "expr": "40 mm"
+   },
+   {
+    "name": "baseT",
+    "expr": "5 mm"
+   },
+   {
+    "name": "uprightT",
+    "expr": "5 mm"
+   },
+   {
+    "name": "totalH",
+    "expr": "50 mm"
+   },
+   {
+    "name": "gussetT",
+    "expr": "5 mm"
+   },
+   {
+    "name": "gussetLeg",
+    "expr": "30 mm"
+   },
+   {
+    "name": "cornerR",
+    "expr": "8 mm"
+   },
+   {
+    "name": "slotW",
+    "expr": "6 mm"
+   },
+   {
+    "name": "slotLen",
+    "expr": "16 mm"
+   },
+   {
+    "name": "slotCx",
+    "expr": "45 mm"
+   },
+   {
+    "name": "slotCy1",
+    "expr": "10 mm"
+   },
+   {
+    "name": "slotCy2",
+    "expr": "30 mm"
+   },
+   {
+    "name": "holeD",
+    "expr": "5 mm"
+   },
+   {
+    "name": "cskD",
+    "expr": "10 mm"
+   },
+   {
+    "name": "holeY1",
+    "expr": "10 mm"
+   },
+   {
+    "name": "holeY2",
+    "expr": "30 mm"
+   },
+   {
+    "name": "holeZ",
+    "expr": "35 mm"
+   },
+   {
+    "name": "cskAngle",
+    "expr": "90 deg"
+   }
+  ],
+  "sketch": "sketch.create {plane: 'xy', name: 'slotSketch'} gave F9, empty before each call below: a path that was refused left nothing, one that conflicted was taken back with edit.undo.",
+  "1_nested_segment_refused": {
+   "turn": 29,
+   "arguments": {
+    "id": "sketch.path",
+    "intent": "Draw the slot 1 obround, driven by slot variables.",
+    "params": {
+     "closed": true,
+     "segments": [
+      {
+       "arc": {
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "clockwise": true,
+        "end": "start",
+        "radius": "slotW / 2"
+       }
+      },
+      {
+       "line": {
+        "end": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ]
+       }
+      },
+      {
+       "arc": {
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "end": "start",
+        "radius": "slotW / 2"
+       }
+      },
+      {
+       "line": {
+        "end": "start"
+       }
+      }
+     ],
+     "sketch": "F9",
+     "start": [
+      "slotCx - (slotLen - slotW) / 2",
+      "slotCy1 - slotW / 2"
+     ]
+    }
+   },
+   "reply": {
+    "ok": false,
+    "error": "sketch.path: segments[0]: `arc` must be the point the segment ends at: a point id, coordinates [x, y] or \"start\""
+   }
+  },
+  "2_three_segments_ok_with_conflict": {
+   "turn": 37,
+   "arguments": {
+    "id": "sketch.path",
+    "intent": "Draw slot 1 obround (3 segments close the loop), parametric.",
+    "params": {
+     "closed": false,
+     "segments": [
+      {
+       "arc": [
+        "slotCx + (slotLen - slotW) / 2",
+        "slotCy1 + slotW / 2"
+       ],
+       "center": [
+        "slotCx + (slotLen - slotW) / 2",
+        "slotCy1"
+       ]
+      },
+      {
+       "line": [
+        "slotCx - (slotLen - slotW) / 2",
+        "slotCy1 + slotW / 2"
+       ]
+      },
+      {
+       "arc": [
+        "slotCx - (slotLen - slotW) / 2",
+        "slotCy1 - slotW / 2"
+       ],
+       "center": [
+        "slotCx - (slotLen - slotW) / 2",
+        "slotCy1"
+       ]
+      }
+     ],
+     "sketch": "F9",
+     "start": [
+      "slotCx - (slotLen - slotW) / 2",
+      "slotCy1 - slotW / 2"
+     ]
+    }
+   },
+   "reply": {
+    "ok": true,
+    "result": {
+     "centers": [
+      "e3",
+      null,
+      "e8"
+     ],
+     "conflicting": [
+      "c6"
+     ],
+     "conflicts": [
+      {
+       "constraint": "c6",
+       "contradicts": [
+        "c1",
+        "c3",
+        "c4",
+        "c5"
+       ]
+      }
+     ],
+     "constraints": [],
+     "dof": 0,
+     "entities": [
+      "e4",
+      "e6",
+      "e9"
+     ],
+     "error": "constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete)",
+     "id": "F9",
+     "name": "slotSketch",
+     "points": [
+      "e1",
+      "e2",
+      "e5",
+      "e7"
+     ],
+     "status": "failed",
+     "warnings": [
+      "segments[0]: the arc's end (50, 13) is 7.440306508910551 inside the circle about its centre (50, 10) through its start (radius 10.44030650891055): the solver moves the start, the end and the centre, as little as it can, until both ends are on one circle, and with them the segments that share those points; to keep the start where it is, end the arc at (50, 20.440306508910552)"
+     ]
+    },
+    "warnings": [
+     "`slotSketch` was added but does not build: constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete). Repair it (feature.edit, or sketch.* on its sketch) or take it back with edit.undo; running the command again adds a second one."
+    ]
+   },
+   "note": "The model left out the first line of the obround, so the start is not on the circle about the first arc's centre through its end (10.44 mm from it; the radius meant is 3).",
+   "replayed": {
+    "with": "craft3d-cli 0.3.1 (f527e9bac265, format 78) serve: file.new, the variables above, sketch.create, this path, sketch.inspect",
+    "path_reply_equals_the_run_but_for_the_sketch_id": true,
+    "path_reply": {
+     "id": 51,
+     "ms": 3.5,
+     "ok": true,
+     "result": {
+      "centers": [
+       "e3",
+       null,
+       "e8"
+      ],
+      "conflicting": [
+       "c6"
+      ],
+      "conflicts": [
+       {
+        "constraint": "c6",
+        "contradicts": [
+         "c1",
+         "c3",
+         "c4",
+         "c5"
+        ]
+       }
+      ],
+      "constraints": [],
+      "dof": 0,
+      "entities": [
+       "e4",
+       "e6",
+       "e9"
+      ],
+      "error": "constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete)",
+      "id": "F1",
+      "name": "slotSketch",
+      "points": [
+       "e1",
+       "e2",
+       "e5",
+       "e7"
+      ],
+      "status": "failed",
+      "warnings": [
+       "segments[0]: the arc's end (50, 13) is 7.440306508910551 inside the circle about its centre (50, 10) through its start (radius 10.44030650891055): the solver moves the start, the end and the centre, as little as it can, until both ends are on one circle, and with them the segments that share those points; to keep the start where it is, end the arc at (50, 20.440306508910552)"
+      ]
+     }
+    },
+    "sketch.inspect": {
+     "id": 52,
+     "ms": 0.0,
+     "ok": true,
+     "result": {
+      "conflicting": [
+       "c6"
+      ],
+      "constraints": [
+       {
+        "entities": [
+         "e1"
+        ],
+        "id": "c1",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "x",
+        "value": "slotCx - (slotLen - slotW) / 2"
+       },
+       {
+        "entities": [
+         "e1"
+        ],
+        "id": "c2",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "y",
+        "value": "slotCy1 - slotW / 2"
+       },
+       {
+        "entities": [
+         "e2"
+        ],
+        "id": "c3",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "x",
+        "value": "slotCx + (slotLen - slotW) / 2"
+       },
+       {
+        "entities": [
+         "e2"
+        ],
+        "id": "c4",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "y",
+        "value": "slotCy1 + slotW / 2"
+       },
+       {
+        "entities": [
+         "e3"
+        ],
+        "id": "c5",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "x",
+        "value": "slotCx + (slotLen - slotW) / 2"
+       },
+       {
+        "entities": [
+         "e3"
+        ],
+        "id": "c6",
+        "residual": 8.33333333333178,
+        "state": "conflicting",
+        "type": "y",
+        "value": "slotCy1"
+       },
+       {
+        "entities": [
+         "e5"
+        ],
+        "id": "c7",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "x",
+        "value": "slotCx - (slotLen - slotW) / 2"
+       },
+       {
+        "entities": [
+         "e5"
+        ],
+        "id": "c8",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "y",
+        "value": "slotCy1 + slotW / 2"
+       },
+       {
+        "entities": [
+         "e7"
+        ],
+        "id": "c9",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "x",
+        "value": "slotCx - (slotLen - slotW) / 2"
+       },
+       {
+        "entities": [
+         "e7"
+        ],
+        "id": "c10",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "y",
+        "value": "slotCy1 - slotW / 2"
+       },
+       {
+        "entities": [
+         "e8"
+        ],
+        "id": "c11",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "x",
+        "value": "slotCx - (slotLen - slotW) / 2"
+       },
+       {
+        "entities": [
+         "e8"
+        ],
+        "id": "c12",
+        "residual": 0.0,
+        "state": "satisfied",
+        "type": "y",
+        "value": "slotCy1"
+       }
+      ],
+      "dof": 0,
+      "entities": [
+       {
+        "construction": false,
+        "id": "e1",
+        "type": "point",
+        "x": 40.0,
+        "y": 7.0
+       },
+       {
+        "construction": false,
+        "id": "e2",
+        "type": "point",
+        "x": 50.0,
+        "y": 13.0
+       },
+       {
+        "construction": false,
+        "id": "e3",
+        "type": "point",
+        "x": 50.0,
+        "y": 1.6666666666682206
+       },
+       {
+        "center": "e3",
+        "construction": false,
+        "end": "e2",
+        "id": "e4",
+        "start": "e1",
+        "type": "arc"
+       },
+       {
+        "construction": false,
+        "id": "e5",
+        "type": "point",
+        "x": 40.0,
+        "y": 13.0
+       },
+       {
+        "construction": false,
+        "end": "e5",
+        "id": "e6",
+        "start": "e2",
+        "type": "line"
+       },
+       {
+        "construction": false,
+        "id": "e7",
+        "type": "point",
+        "x": 40.0,
+        "y": 7.0
+       },
+       {
+        "construction": false,
+        "id": "e8",
+        "type": "point",
+        "x": 40.0,
+        "y": 10.0
+       },
+       {
+        "center": "e8",
+        "construction": false,
+        "end": "e7",
+        "id": "e9",
+        "start": "e5",
+        "type": "arc"
+       }
+      ],
+      "error": "constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete)",
+      "frame": {
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "x": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "y": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      "id": "F1",
+      "lengthUnit": "mm",
+      "name": "slotSketch",
+      "normal": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "plane": {
+       "offset": "0",
+       "plane": "xy",
+       "type": "world"
+      },
+      "status": "failed"
+     }
+    }
+   }
+  },
+  "3_same_geometry_in_plain_numbers_ok_with_warning": {
+   "turn": 37,
+   "arguments": {
+    "id": "sketch.path",
+    "intent": "Draw slot 1 obround (3 segments close the loop), parametric.",
+    "params": {
+     "closed": false,
+     "segments": [
+      {
+       "arc": [
+        "slotCx + (slotLen - slotW) / 2",
+        "slotCy1 + slotW / 2"
+       ],
+       "center": [
+        "slotCx + (slotLen - slotW) / 2",
+        "slotCy1"
+       ]
+      },
+      {
+       "line": [
+        "slotCx - (slotLen - slotW) / 2",
+        "slotCy1 + slotW / 2"
+       ]
+      },
+      {
+       "arc": [
+        "slotCx - (slotLen - slotW) / 2",
+        "slotCy1 - slotW / 2"
+       ],
+       "center": [
+        "slotCx - (slotLen - slotW) / 2",
+        "slotCy1"
+       ]
+      }
+     ],
+     "sketch": "F9",
+     "start": [
+      "slotCx - (slotLen - slotW) / 2",
+      "slotCy1 - slotW / 2"
+     ]
+    }
+   },
+   "reply": {
+    "ok": true,
+    "result": {
+     "centers": [
+      "e3",
+      null,
+      "e8"
+     ],
+     "conflicting": [
+      "c6"
+     ],
+     "conflicts": [
+      {
+       "constraint": "c6",
+       "contradicts": [
+        "c1",
+        "c3",
+        "c4",
+        "c5"
+       ]
+      }
+     ],
+     "constraints": [],
+     "dof": 0,
+     "entities": [
+      "e4",
+      "e6",
+      "e9"
+     ],
+     "error": "constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete)",
+     "id": "F9",
+     "name": "slotSketch",
+     "points": [
+      "e1",
+      "e2",
+      "e5",
+      "e7"
+     ],
+     "status": "failed",
+     "warnings": [
+      "segments[0]: the arc's end (50, 13) is 7.440306508910551 inside the circle about its centre (50, 10) through its start (radius 10.44030650891055): the solver moves the start, the end and the centre, as little as it can, until both ends are on one circle, and with them the segments that share those points; to keep the start where it is, end the arc at (50, 20.440306508910552)"
+     ]
+    },
+    "warnings": [
+     "`slotSketch` was added but does not build: constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete). Repair it (feature.edit, or sketch.* on its sketch) or take it back with edit.undo; running the command again adds a second one."
+    ]
+   },
+   "note": "The same mistake written in plain numbers answers with a warning in the path's own words; written with expressions (2) it answers with the solver's conflict."
+  },
+  "4_what_it_ended_with": {
+   "calls": [
+    {
+     "turn": 49,
+     "arguments": {
+      "id": "sketch.path",
+      "intent": "Draw slot 1 obround correctly: top line, right arc, bottom line, left arc.",
+      "params": {
+       "closed": false,
+       "segments": [
+        {
+         "line": [
+          50,
+          13
+         ]
+        },
+        {
+         "arc": [
+          50,
+          7
+         ],
+         "center": [
+          50,
+          10
+         ]
+        },
+        {
+         "line": [
+          40,
+          7
+         ]
+        },
+        {
+         "arc": [
+          40,
+          13
+         ],
+         "center": [
+          40,
+          10
+         ]
+        }
+       ],
+       "sketch": "F9",
+       "start": [
+        40,
+        13
+       ]
+      }
+     },
+     "reply": {
+      "ok": true,
+      "result": {
+       "centers": [
+        null,
+        "e5",
+        null,
+        "e10"
+       ],
+       "constraints": [],
+       "dof": 12,
+       "entities": [
+        "e3",
+        "e6",
+        "e8",
+        "e11"
+       ],
+       "id": "F9",
+       "name": "slotSketch",
+       "points": [
+        "e1",
+        "e2",
+        "e4",
+        "e7",
+        "e9"
+       ],
+       "status": "ok"
+      }
+     }
+    },
+    {
+     "turn": 50,
+     "arguments": {
+      "id": "sketch.path",
+      "intent": "Draw slot 2 obround at (45,30).",
+      "params": {
+       "closed": false,
+       "segments": [
+        {
+         "line": [
+          50,
+          33
+         ]
+        },
+        {
+         "arc": [
+          50,
+          27
+         ],
+         "center": [
+          50,
+          30
+         ]
+        },
+        {
+         "line": [
+          40,
+          27
+         ]
+        },
+        {
+         "arc": [
+          40,
+          33
+         ],
+         "center": [
+          40,
+          30
+         ]
+        }
+       ],
+       "sketch": "F9",
+       "start": [
+        40,
+        33
+       ]
+      }
+     },
+     "reply": {
+      "ok": true,
+      "result": {
+       "centers": [
+        null,
+        "e16",
+        null,
+        "e21"
+       ],
+       "constraints": [],
+       "dof": 24,
+       "entities": [
+        "e14",
+        "e17",
+        "e19",
+        "e22"
+       ],
+       "id": "F9",
+       "name": "slotSketch",
+       "points": [
+        "e12",
+        "e13",
+        "e15",
+        "e18",
+        "e20"
+       ],
+       "status": "ok"
+      }
+     }
+    }
+   ],
+   "note": "Four segments in plain numbers (it gave up on the variables here). Both arcs lack clockwise: true, so each bulges into the slot: the cut took 158.63 mm^3 per slot where 441.37 was meant. Nothing in the reply could tell the model; it reported the part as right."
+  },
+  "all_calls_in_order": [
+   {
+    "turn": 29,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw the slot 1 obround, driven by slot variables.",
+     "params": {
+      "closed": true,
+      "segments": [
+       {
+        "arc": {
+         "center": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1"
+         ],
+         "clockwise": true,
+         "end": "start",
+         "radius": "slotW / 2"
+        }
+       },
+       {
+        "line": {
+         "end": [
+          "slotCx + (slotLen - slotW) / 2",
+          "slotCy1 - slotW / 2"
+         ]
+        }
+       },
+       {
+        "arc": {
+         "center": [
+          "slotCx + (slotLen - slotW) / 2",
+          "slotCy1"
+         ],
+         "end": "start",
+         "radius": "slotW / 2"
+        }
+       },
+       {
+        "line": {
+         "end": "start"
+        }
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: segments[0]: `arc` must be the point the segment ends at: a point id, coordinates [x, y] or \"start\""
+    }
+   },
+   {
+    "turn": 30,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround, parametric.",
+     "params": {
+      "closed": true,
+      "segments": [
+       {
+        "arc": {
+         "center": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1"
+         ],
+         "clockwise": true,
+         "end": "start",
+         "radius": "slotW / 2"
+        },
+        "through": null,
+        "line": null
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: segments[0]: `arc` must be the point the segment ends at: a point id, coordinates [x, y] or \"start\""
+    }
+   },
+   {
+    "turn": 31,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround, parametric.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": {
+         "center": [
+          "slotCx + (slotLen - slotW) / 2",
+          "slotCy1"
+         ],
+         "end": [
+          "slotCx + (slotLen - slotW) / 2",
+          "slotCy1 + slotW / 2"
+         ],
+         "radius": "slotW / 2"
+        }
+       },
+       {
+        "line": {
+         "end": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1 + slotW / 2"
+         ]
+        }
+       },
+       {
+        "arc": {
+         "center": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1"
+         ],
+         "end": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1 - slotW / 2"
+         ],
+         "radius": "slotW / 2"
+        }
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: segments[0]: `arc` must be the point the segment ends at: a point id, coordinates [x, y] or \"start\""
+    }
+   },
+   {
+    "turn": 32,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround, parametric.",
+     "params": {
+      "closed": true,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "radius": "slotW / 2"
+       },
+       {
+        "line": {
+         "end": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1 + slotW / 2"
+         ]
+        }
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "radius": "slotW / 2"
+       },
+       {
+        "line": {
+         "end": "start"
+        }
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: segments[0]: give one of `center`, `through` and `radius`, not several"
+    }
+   },
+   {
+    "turn": 33,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround, parametric.",
+     "params": {
+      "closed": true,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": {
+         "end": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1 + slotW / 2"
+         ]
+        }
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": {
+         "end": "start"
+        }
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: segments[1]: `line` must be the point the segment ends at: a point id, coordinates [x, y] or \"start\""
+    }
+   },
+   {
+    "turn": 34,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround, parametric.",
+     "params": {
+      "closed": true,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ]
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: sketch F9: `closed` would add a line of no length: the last segment ends at the coordinates of the start; end it at \"start\" instead, so both are one point"
+    }
+   },
+   {
+    "turn": 35,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround, parametric.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ]
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": "start"
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: sketch F9: segments[3]: it ends where it starts; a segment needs two different points"
+    }
+   },
+   {
+    "turn": 36,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround closed, parametric.",
+     "params": {
+      "closed": true,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ]
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": "start"
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: sketch F9: segments[3]: it ends where it starts; a segment needs two different points"
+    }
+   },
+   {
+    "turn": 37,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround (3 segments close the loop), parametric.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ]
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ]
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 - slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "centers": [
+       "e3",
+       null,
+       "e8"
+      ],
+      "conflicting": [
+       "c6"
+      ],
+      "conflicts": [
+       {
+        "constraint": "c6",
+        "contradicts": [
+         "c1",
+         "c3",
+         "c4",
+         "c5"
+        ]
+       }
+      ],
+      "constraints": [],
+      "dof": 0,
+      "entities": [
+       "e4",
+       "e6",
+       "e9"
+      ],
+      "error": "constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete)",
+      "id": "F9",
+      "name": "slotSketch",
+      "points": [
+       "e1",
+       "e2",
+       "e5",
+       "e7"
+      ],
+      "status": "failed",
+      "warnings": [
+       "segments[0]: the arc's end (50, 13) is 7.440306508910551 inside the circle about its centre (50, 10) through its start (radius 10.44030650891055): the solver moves the start, the end and the centre, as little as it can, until both ends are on one circle, and with them the segments that share those points; to keep the start where it is, end the arc at (50, 20.440306508910552)"
+      ]
+     },
+     "warnings": [
+      "`slotSketch` was added but does not build: constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete). Repair it (feature.edit, or sketch.* on its sketch) or take it back with edit.undo; running the command again adds a second one."
+     ]
+    }
+   },
+   {
+    "turn": 38,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround correctly, parametric.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "clockwise": true
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ]
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "clockwise": true
+       },
+       {
+        "line": "start"
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 + slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: sketch F9: segments[3]: it ends where it starts; a segment needs two different points"
+    }
+   },
+   {
+    "turn": 41,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround: start top-left, arc down right side, bottom line, arc left, top line back to start.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "clockwise": true
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ]
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "clockwise": true
+       },
+       {
+        "line": "start"
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 + slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: sketch F9: segments[3]: it ends where it starts; a segment needs two different points"
+    }
+   },
+   {
+    "turn": 42,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround: right arc, bottom line, left arc back to start.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ],
+        "center": [
+         "slotCx + (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "clockwise": true
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ]
+       },
+       {
+        "arc": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 + slotW / 2"
+        ],
+        "center": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1"
+        ],
+        "clockwise": true
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 + slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "centers": [
+       "e3",
+       null,
+       "e8"
+      ],
+      "conflicting": [
+       "c6"
+      ],
+      "conflicts": [
+       {
+        "constraint": "c6",
+        "contradicts": [
+         "c1",
+         "c3",
+         "c4",
+         "c5"
+        ]
+       }
+      ],
+      "constraints": [],
+      "dof": 0,
+      "entities": [
+       "e4",
+       "e6",
+       "e9"
+      ],
+      "error": "constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete)",
+      "id": "F9",
+      "name": "slotSketch",
+      "points": [
+       "e1",
+       "e2",
+       "e5",
+       "e7"
+      ],
+      "status": "failed",
+      "warnings": [
+       "segments[0]: the arc's end (50, 7) is 7.440306508910551 inside the circle about its centre (50, 10) through its start (radius 10.44030650891055): the solver moves the start, the end and the centre, as little as it can, until both ends are on one circle, and with them the segments that share those points; to keep the start where it is, end the arc at (50, -0.4403065089105507)"
+      ]
+     },
+     "warnings": [
+      "`slotSketch` was added but does not build: constraint c6 conflicts with the constraints before it; change or delete it (sketch.edit with a new value, or sketch.delete). Repair it (feature.edit, or sketch.* on its sketch) or take it back with edit.undo; running the command again adds a second one."
+     ]
+    }
+   },
+   {
+    "turn": 45,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround with radius constraint via center-based arc.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": {
+         "center": [
+          "slotCx + (slotLen - slotW) / 2",
+          "slotCy1"
+         ],
+         "clockwise": true,
+         "end": [
+          "slotCx + (slotLen - slotW) / 2",
+          "slotCy1 - slotW / 2"
+         ]
+        }
+       },
+       {
+        "line": [
+         "slotCx - (slotLen - slotW) / 2",
+         "slotCy1 - slotW / 2"
+        ]
+       },
+       {
+        "arc": {
+         "center": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1"
+         ],
+         "clockwise": true,
+         "end": [
+          "slotCx - (slotLen - slotW) / 2",
+          "slotCy1 + slotW / 2"
+         ]
+        }
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       "slotCx - (slotLen - slotW) / 2",
+       "slotCy1 + slotW / 2"
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: segments[0]: `arc` must be the point the segment ends at: a point id, coordinates [x, y] or \"start\""
+    }
+   },
+   {
+    "turn": 46,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround with numeric coordinates.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": {
+         "center": [
+          50,
+          10
+         ],
+         "clockwise": true,
+         "end": [
+          50,
+          7
+         ]
+        }
+       },
+       {
+        "line": {
+         "end": [
+          40,
+          7
+         ]
+        }
+       },
+       {
+        "arc": {
+         "center": [
+          40,
+          10
+         ],
+         "clockwise": true,
+         "end": [
+          40,
+          13
+         ]
+        }
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       40,
+       13
+      ]
+     }
+    },
+    "reply": {
+     "ok": false,
+     "error": "sketch.path: segments[0]: `arc` must be the point the segment ends at: a point id, coordinates [x, y] or \"start\""
+    }
+   },
+   {
+    "turn": 47,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround, numeric, correct segment format.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "arc": [
+         50,
+         7
+        ],
+        "center": [
+         50,
+         10
+        ],
+        "clockwise": true
+       },
+       {
+        "line": [
+         40,
+         7
+        ]
+       },
+       {
+        "arc": [
+         40,
+         13
+        ],
+        "center": [
+         40,
+         10
+        ],
+        "clockwise": true
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       40,
+       13
+      ]
+     }
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "centers": [
+       "e3",
+       null,
+       "e8"
+      ],
+      "constraints": [],
+      "dof": 10,
+      "entities": [
+       "e4",
+       "e6",
+       "e9"
+      ],
+      "id": "F9",
+      "name": "slotSketch",
+      "points": [
+       "e1",
+       "e2",
+       "e5",
+       "e7"
+      ],
+      "status": "ok",
+      "warnings": [
+       "segments[0]: the arc's end (50, 7) is 7.440306508910551 inside the circle about its centre (50, 10) through its start (radius 10.44030650891055): the solver moves the start, the end and the centre, as little as it can, until both ends are on one circle, and with them the segments that share those points; to keep the start where it is, end the arc at (50, -0.4403065089105507)"
+      ]
+     }
+    }
+   },
+   {
+    "turn": 49,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 1 obround correctly: top line, right arc, bottom line, left arc.",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "line": [
+         50,
+         13
+        ]
+       },
+       {
+        "arc": [
+         50,
+         7
+        ],
+        "center": [
+         50,
+         10
+        ]
+       },
+       {
+        "line": [
+         40,
+         7
+        ]
+       },
+       {
+        "arc": [
+         40,
+         13
+        ],
+        "center": [
+         40,
+         10
+        ]
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       40,
+       13
+      ]
+     }
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "centers": [
+       null,
+       "e5",
+       null,
+       "e10"
+      ],
+      "constraints": [],
+      "dof": 12,
+      "entities": [
+       "e3",
+       "e6",
+       "e8",
+       "e11"
+      ],
+      "id": "F9",
+      "name": "slotSketch",
+      "points": [
+       "e1",
+       "e2",
+       "e4",
+       "e7",
+       "e9"
+      ],
+      "status": "ok"
+     }
+    }
+   },
+   {
+    "turn": 50,
+    "arguments": {
+     "id": "sketch.path",
+     "intent": "Draw slot 2 obround at (45,30).",
+     "params": {
+      "closed": false,
+      "segments": [
+       {
+        "line": [
+         50,
+         33
+        ]
+       },
+       {
+        "arc": [
+         50,
+         27
+        ],
+        "center": [
+         50,
+         30
+        ]
+       },
+       {
+        "line": [
+         40,
+         27
+        ]
+       },
+       {
+        "arc": [
+         40,
+         33
+        ],
+        "center": [
+         40,
+         30
+        ]
+       }
+      ],
+      "sketch": "F9",
+      "start": [
+       40,
+       33
+      ]
+     }
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "centers": [
+       null,
+       "e16",
+       null,
+       "e21"
+      ],
+      "constraints": [],
+      "dof": 24,
+      "entities": [
+       "e14",
+       "e17",
+       "e19",
+       "e22"
+      ],
+      "id": "F9",
+      "name": "slotSketch",
+      "points": [
+       "e12",
+       "e13",
+       "e15",
+       "e18",
+       "e20"
+      ],
+      "status": "ok"
+     }
+    }
+   }
+  ]
+ },
+ "sketch_pattern": {
+  "task": "A flange with 4 bolt holes on a bolt circle, the count a variable (another chat).",
+  "calls": [
+   {
+    "turn": 5,
+    "tool": "command_batch",
+    "arguments": {
+     "steps": [
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "n_holes",
+        "expr": "4"
+       }
+      },
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "flange_d",
+        "expr": "40 mm"
+       }
+      },
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "flange_t",
+        "expr": "5 mm"
+       }
+      },
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "hub_d",
+        "expr": "20 mm"
+       }
+      },
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "hub_h",
+        "expr": "15 mm"
+       }
+      },
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "bore_d",
+        "expr": "10 mm"
+       }
+      },
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "hole_d",
+        "expr": "4 mm"
+       }
+      },
+      {
+       "id": "variable.set",
+       "params": {
+        "name": "bolt_circle_d",
+        "expr": "30 mm"
+       }
+      }
+     ],
+     "intent": "Define driving variables including the number of bolt holes."
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "completed": 8,
+      "failed": 0,
+      "results": [
+       {
+        "ok": true,
+        "result": {
+         "dimension": "dimensionless",
+         "expr": "4",
+         "lengthUnit": "mm",
+         "name": "n_holes",
+         "value": 4
+        },
+        "ms": 8
+       },
+       {
+        "ok": true,
+        "result": {
+         "dimension": "length",
+         "expr": "40 mm",
+         "lengthUnit": "mm",
+         "name": "flange_d",
+         "value": 40
+        },
+        "ms": 7.2
+       },
+       {
+        "ok": true,
+        "result": {
+         "dimension": "length",
+         "expr": "5 mm",
+         "lengthUnit": "mm",
+         "name": "flange_t",
+         "value": 5
+        },
+        "ms": 7.2
+       },
+       {
+        "ok": true,
+        "result": {
+         "dimension": "length",
+         "expr": "20 mm",
+         "lengthUnit": "mm",
+         "name": "hub_d",
+         "value": 20
+        },
+        "ms": 7.3
+       },
+       {
+        "ok": true,
+        "result": {
+         "dimension": "length",
+         "expr": "15 mm",
+         "lengthUnit": "mm",
+         "name": "hub_h",
+         "value": 15
+        },
+        "ms": 7.1
+       },
+       {
+        "ok": true,
+        "result": {
+         "dimension": "length",
+         "expr": "10 mm",
+         "lengthUnit": "mm",
+         "name": "bore_d",
+         "value": 10
+        },
+        "ms": 6.5
+       },
+       {
+        "ok": true,
+        "result": {
+         "dimension": "length",
+         "expr": "4 mm",
+         "lengthUnit": "mm",
+         "name": "hole_d",
+         "value": 4
+        },
+        "ms": 7.1
+       },
+       {
+        "ok": true,
+        "result": {
+         "dimension": "length",
+         "expr": "30 mm",
+         "lengthUnit": "mm",
+         "name": "bolt_circle_d",
+         "value": 30
+        },
+        "ms": 7.3
+       }
+      ],
+      "ms": 113.5
+     }
+    }
+   },
+   {
+    "turn": 6,
+    "tool": "command_run",
+    "arguments": {
+     "id": "sketch.create",
+     "params": {
+      "plane": "xy",
+      "name": "flange_sketch"
+     },
+     "intent": "Create a sketch on the XY plane for the flange profile."
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "dof": 0,
+      "frame": {
+       "origin": [
+        0,
+        0,
+        0
+       ],
+       "x": [
+        1,
+        0,
+        0
+       ],
+       "y": [
+        0,
+        1,
+        0
+       ]
+      },
+      "id": "F1",
+      "name": "flange_sketch",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "status": "ok"
+     }
+    }
+   },
+   {
+    "turn": 7,
+    "tool": "command_batch",
+    "arguments": {
+     "steps": [
+      {
+       "id": "sketch.circle",
+       "params": {
+        "sketch": "flange_sketch",
+        "center": [
+         0,
+         0
+        ],
+        "radius": "flange_d / 2",
+        "construction": false
+       }
+      },
+      {
+       "id": "sketch.circle",
+       "params": {
+        "sketch": "flange_sketch",
+        "center": [
+         0,
+         0
+        ],
+        "radius": "bore_d / 2",
+        "construction": false
+       }
+      },
+      {
+       "id": "sketch.circle",
+       "params": {
+        "sketch": "flange_sketch",
+        "center": [
+         "bolt_circle_d / 2",
+         0
+        ],
+        "radius": "hole_d / 2",
+        "construction": false
+       }
+      }
+     ],
+     "intent": "Add the flange outline, bore and one bolt-hole seed circle."
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "completed": 3,
+      "failed": 0,
+      "results": [
+       {
+        "ok": true,
+        "result": {
+         "center": "e1",
+         "constraints": [
+          "c1"
+         ],
+         "dof": 2,
+         "entity": "e2",
+         "id": "F1",
+         "name": "flange_sketch",
+         "status": "ok"
+        },
+        "ms": 7.4
+       },
+       {
+        "ok": true,
+        "result": {
+         "center": "e3",
+         "constraints": [
+          "c2"
+         ],
+         "dof": 4,
+         "entity": "e4",
+         "id": "F1",
+         "name": "flange_sketch",
+         "status": "ok"
+        },
+        "ms": 7.3
+       },
+       {
+        "ok": true,
+        "result": {
+         "center": "e5",
+         "constraints": [
+          "c5"
+         ],
+         "dof": 4,
+         "entity": "e6",
+         "id": "F1",
+         "name": "flange_sketch",
+         "status": "ok"
+        },
+        "ms": 7.5
+       }
+      ],
+      "ms": 58.3
+     }
+    }
+   },
+   {
+    "turn": 8,
+    "tool": "command_run",
+    "arguments": {
+     "id": "sketch.pattern",
+     "params": {
+      "sketch": "flange_sketch",
+      "entities": [
+       "e5"
+      ],
+      "count": "n_holes",
+      "angle": "360 deg / n_holes",
+      "center": [
+       0,
+       0
+      ]
+     },
+     "intent": "Pattern the bolt-hole seed around the origin by n_holes."
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "dof": 4,
+      "id": "F1",
+      "instances": 4,
+      "name": "flange_sketch",
+      "pattern": "p1",
+      "status": "ok"
+     }
+    }
+   },
+   {
+    "turn": 9,
+    "tool": "command_run",
+    "arguments": {
+     "id": "feature.extrude",
+     "params": {
+      "sketch": "flange_sketch",
+      "distance": "flange_t",
+      "name": "flange"
+     },
+     "intent": "Extrude the flange profile (with bore and bolt holes) by flange_t."
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "id": "F2",
+      "name": "flange",
+      "status": "ok"
+     }
+    }
+   },
+   {
+    "turn": 15,
+    "tool": "command_run",
+    "arguments": {
+     "id": "sketch.inspect",
+     "params": {
+      "sketch": "flange_sketch"
+     },
+     "intent": "Check whether the pattern's instances appear in the sketch profile."
+    },
+    "reply": {
+     "ok": true,
+     "result": {
+      "constraints": [
+       {
+        "entities": [
+         "e2"
+        ],
+        "id": "c1",
+        "residual": 0,
+        "state": "satisfied",
+        "type": "radius",
+        "value": "flange_d / 2"
+       },
+       {
+        "entities": [
+         "e4"
+        ],
+        "id": "c2",
+        "residual": 0,
+        "state": "satisfied",
+        "type": "radius",
+        "value": "bore_d / 2"
+       },
+       {
+        "entities": [
+         "e5"
+        ],
+        "id": "c3",
+        "residual": 0,
+        "state": "satisfied",
+        "type": "x",
+        "value": "bolt_circle_d / 2"
+       },
+       {
+        "entities": [
+         "e5"
+        ],
+        "id": "c4",
+        "residual": 0,
+        "state": "satisfied",
+        "type": "y",
+        "value": "0"
+       },
+       {
+        "entities": [
+         "e6"
+        ],
+        "id": "c5",
+        "residual": 0,
+        "state": "satisfied",
+        "type": "radius",
+        "value": "hole_d / 2"
+       }
+      ],
+      "dof": 4,
+      "entities": [
+       {
+        "construction": false,
+        "id": "e1",
+        "type": "point",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "center": "e1",
+        "construction": false,
+        "id": "e2",
+        "radius": 20,
+        "type": "circle"
+       },
+       {
+        "construction": false,
+        "id": "e3",
+        "type": "point",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "center": "e3",
+        "construction": false,
+        "id": "e4",
+        "radius": 5,
+        "type": "circle"
+       },
+       {
+        "construction": false,
+        "id": "e5",
+        "type": "point",
+        "x": 15,
+        "y": 0
+       },
+       {
+        "center": "e5",
+        "construction": false,
+        "id": "e6",
+        "radius": 2,
+        "type": "circle"
+       }
+      ],
+      "frame": {
+       "origin": [
+        0,
+        0,
+        0
+       ],
+       "x": [
+        1,
+        0,
+        0
+       ],
+       "y": [
+        0,
+        1,
+        0
+       ]
+      },
+      "id": "F1",
+      "lengthUnit": "mm",
+      "name": "flange_sketch",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "patterns": [
+       {
+        "angle": "360 deg / n_holes",
+        "center": [
+         "0",
+         "0"
+        ],
+        "closes": true,
+        "count": "n_holes",
+        "counts": [
+         4,
+         1
+        ],
+        "curves": [],
+        "id": "p1",
+        "instances": 4,
+        "layout": "circular",
+        "seed": [
+         "e5"
+        ]
+       }
+      ],
+      "plane": {
+       "offset": "0",
+       "plane": "xy",
+       "type": "world"
+      },
+      "status": "ok"
+     }
+    }
+   }
+  ],
+  "note": "e5 is the centre point of circle e6. The pattern answers instances: 4 and sketch.inspect shows curves: []; the extrusion cut one hole."
+ }
+}

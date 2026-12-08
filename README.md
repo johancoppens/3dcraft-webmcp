@@ -9,6 +9,12 @@ Nothing runs on a server. The page loads 3DCraft's web build (WebAssembly), open
 (Embed: `craft3d_connect()`, a `MessagePort`) and registers six tools with
 `document.modelContext.registerTool`.
 
+**Parked since 2026-12-08.** It works, and the runs below show how far a model gets, but the agent it
+was made for is not there yet: Gemini in Chrome does not call a page's WebMCP tools. Until it does, an
+agent that models in 3DCraft is better served by the installed application and its MCP server
+(`craft3d-cli mcp`), where it also sees the picture. To be picked up again when Gemini in Chrome calls
+WebMCP tools, or when the API has settled.
+
 **Experimental on both sides.** WebMCP is a Chrome origin trial whose API still changes between Chrome
 versions, and 3DCraft's Embed protocol is marked experimental too.
 
@@ -140,7 +146,8 @@ turns and about three minutes, and its volume was right (11 748.7 mm³).
   and the one its install handler injects), and each copy answered. One `file.new` made two documents,
   each rectangle was drawn twice, and the model spent most of its turns cleaning up after a problem it
   could not see. `scripts/patch-agent.py` fixes the copy this project fetches (checked: one call, one
-  run). Not reported upstream yet.
+  run). Reported upstream:
+  [webmcp-extension#110](https://github.com/GoogleChromeLabs/webmcp-extension/issues/110).
 - **The client cut the command list at 8000 of 81 156 characters**, so the model saw the first tenth and
   searched on with filters. `command_list` now answers within that (above).
 - **A failed command's sentence reaches the model, and it repairs its call**: `sketch.constrain` with
@@ -189,6 +196,21 @@ batches. One call failed (`document.info` guessed with a parameter it does not h
 the next turn. The "analytic check" in its summary did not add up to the volume it reported (its figures
 sum to about 20 371): the measured volume is 3DCraft's and right, the reasoning around it is the model's
 and not to be trusted.
+
+**The first wrong part: an angle bracket with a gusset, two slots and two countersunk holes**, in one
+request. Expected 21 902.66 mm³, got 22 562.87 mm³, reported by the model as right, after 67 turns and
+20 minutes. The plates, the triangular rib (sketched on the zx plane) and the rounded corners were right.
+
+- **The slots.** 17 calls of `sketch.path`, 12 refused: seven times it wrote `{"arc": {"end": …}}` where
+  the command takes `{"arc": end, "center": …}`, and it drew three segments where a slot has four. What it
+  ended with were four segments whose arcs turn the wrong way (no `clockwise`), so each bulges into the
+  slot: a valid profile, a wrong slot, and no reply that could tell it. It also gave up on the variables
+  there and wrote plain numbers.
+- **The countersinks.** It sized `feature.cone` as if it stopped at the hole's diameter; a cone runs to
+  its apex, so the countersink came out 8.6 mm wide instead of 10.
+
+Both mistakes show in the picture and in the volume. The model gets no picture, and had no volume to
+compare with. The calls and replies are in `findings/`, as material for 3DCraft's own error messages.
 
 Still open:
 
