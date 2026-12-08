@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3DCraft with WebMCP</title>
+  <meta name="description" content="3DCraft, the parametric 3D CAD modeller, in a page whose commands a browser agent can call as WebMCP tools.">
+  <link rel="icon" type="image/png" sizes="256x256" href="./icon-256.png">
+  <script>
+    // Tells a browser agent that this page is still registering its tools
+    // (Chrome 160). A classic script in the head, so it counts whichever
+    // cutoff the browser settles on; main.js settles the promise.
+    window.craft3dToolsReady = Promise.withResolvers();
+    document.modelContext?.waitForToolsUntil?.(window.craft3dToolsReady.promise);
+  </script>
+  <script type="module" src="./main.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: light-dark(#f4f2ee, #1c1b19);
+      --panel: light-dark(#fbfaf8, #232220);
+      --line: light-dark(#dcd8d0, #3a3835);
+      --text: light-dark(#26241f, #e8e5df);
+      --quiet: light-dark(#6f6a60, #a09a8e);
+      --good: light-dark(#2f7d4f, #6fc493);
+      --bad: light-dark(#b3402e, #f08a76);
+      --wait: light-dark(#9a6b12, #e0b45c);
+    }
+    html, body { margin: 0; height: 100%; background: var(--ground); color: var(--text);
+      font: 13px/1.45 system-ui, sans-serif; }
+    body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+    #stage { position: relative; min-width: 0; }
+    #craft3d_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 2em;
+      text-align: center; color: var(--quiet); pointer-events: none; }
+    aside { display: flex; flex-direction: column; min-height: 0; background: var(--panel);
+      border-left: 1px solid var(--line); }
+    header { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+    h2 { margin: 0; padding: 10px 14px 4px; font-size: 11px; font-weight: 600; color: var(--quiet);
+      text-transform: uppercase; letter-spacing: 0.04em; }
+    .state { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 0; }
+    .state dt { color: var(--quiet); }
+    .state dd { margin: 0; overflow-wrap: anywhere; }
+    .good { color: var(--good); }
+    .bad { color: var(--bad); }
+    .wait { color: var(--wait); }
+    #hint { margin: 8px 0 0; color: var(--quiet); }
+    #hint:empty { display: none; }
+    code { font: 12px ui-monospace, monospace; }
+    #calls { flex: 1; min-height: 120px; overflow-y: auto; margin: 0; padding: 0 8px 8px; list-style: none; }
+    #calls:empty::after { content: 'No tool was called yet.'; display: block; padding: 4px 6px; color: var(--quiet); }
+    #calls li { border-bottom: 1px solid var(--line); }
+    #calls summary { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; padding: 6px;
+      cursor: pointer; list-style: none; }
+    #calls summary::-webkit-details-marker { display: none; }
+    #calls .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #calls .intent { grid-column: 2 / 4; color: var(--quiet); }
+    #calls .cost { color: var(--quiet); font-variant-numeric: tabular-nums; }
+    #calls pre { margin: 0 6px 8px; padding: 6px; max-height: 220px; overflow: auto; background: var(--ground);
+      border-radius: 4px; font: 11px/1.4 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #files { margin: 0; padding: 0 14px 8px; list-style: none; }
+    #files:empty, #files:empty + *, h2:has(+ #files:empty), h2:has(+ #preview:empty) { display: none; }
+    #files a { color: inherit; }
+    #files span { color: var(--quiet); }
+    #preview { padding: 0 14px 12px; }
+    #preview img { display: block; width: 100%; max-height: 22vh; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; }
+    @media (max-width: 760px) {
+      body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 40%; }
+      aside { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="craft3d_canvas" data-craft3d-embed="presentation=full"></canvas>
+    <div id="loading">Loading 3DCraft&hellip;</div>
+  </div>
+  <aside>
+    <header>
+      <h1>3DCraft with WebMCP</h1>
+      <dl class="state">
+        <dt>3DCraft</dt><dd id="engine" class="wait">loading</dd>
+        <dt>Tools</dt><dd id="tools" class="wait">registering</dd>
+      </dl>
+      <p id="hint"></p>
+    </header>
+    <h2>Tool calls</h2>
+    <ol id="calls"></ol>
+    <h2>Files</h2>
+    <ul id="files"></ul>
+    <h2>Picture</h2>
+    <div id="preview"></div>
+  </aside>
+  <noscript>3DCraft needs JavaScript and WebAssembly.</noscript>
+</body>
+</html>

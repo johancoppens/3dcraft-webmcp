@@ -1,0 +1,5 @@
+NOTES.md
+vendor/
+node_modules/
+.chrome/
+.env

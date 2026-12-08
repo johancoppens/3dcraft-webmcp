@@ -1,0 +1,16 @@
+{
+  "name": "3dcraft-webmcp",
+  "private": true,
+  "type": "module",
+  "description": "3DCraft's commands as WebMCP tools: a page a browser agent can model in.",
+  "scripts": {
+    "fetch": "scripts/fetch-3dcraft.sh",
+    "chrome": "npx --yes @puppeteer/browsers install chrome@canary --path .chrome",
+    "inspector": "scripts/fetch-inspector.sh",
+    "agent": "scripts/fetch-agent.sh",
+    "agent-server": "npm --prefix .chrome/extensions/agent run server",
+    "browser": "scripts/browser.sh",
+    "serve": "node scripts/serve.mjs",
+    "test": "node test/drive.mjs"
+  }
+}
